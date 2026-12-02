@@ -70,8 +70,10 @@ interface
 {$EXTENDEDSYNTAX ON}
 {$LONGSTRINGS ON}
 {$IFDEF FPC}
-  {$MODE DELPHI} // Delphi-compatible mode in FreePascal
-  {$INLINE ON}
+  {$IFNDEF JEDI_INC} //Jedi.inc sets $mode too but there can be only one $mode.
+    {$MODE DELPHI} // Delphi-compatible mode in FreePascal
+    {$INLINE ON}
+  {$ENDIF}
 {$ENDIF}
 // ======== Define options for TRegExpr engine
 {$DEFINE UnicodeRE} // Use WideChar for characters and UnicodeString/WideString for strings
