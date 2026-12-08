@@ -141,12 +141,12 @@ type
   {$IFNDEF FPC}
   // Delphi doesn't have PtrInt but has NativeInt
   // but unfortunately NativeInt is declared wrongly in several versions
-    {$IF SizeOf(Pointer)=4}
-    PtrInt = Integer;
-    PtrUInt = Cardinal;
+    {$IFDEF D_XE}
+    PtrInt = NativeInt;
+    PtrUInt = NativeUInt;
     {$ELSE}
-    PtrInt = Int64;
-    PtrUInt = UInt64;
+    PtrInt = LongInt;
+    PtrUInt = LongWord;
     {$IFEND}
   {$ENDIF}
 
